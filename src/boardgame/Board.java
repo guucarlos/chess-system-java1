@@ -3,13 +3,13 @@ package boardgame;
 public class Board {
 
     private int rows;
-    private int column;
+    private int columns;
     private Piece[][] pieces;
 
-    public Board(int column, int rows) {
-        this.column = column;
+    public Board(int columns, int rows) {
+        this.columns = columns;
         this.rows = rows;
-        pieces = new Piece[rows][column];
+        pieces = new Piece[rows][columns];
     }
 
     public int getRows() {
@@ -20,11 +20,19 @@ public class Board {
         this.rows = rows;
     }
 
-    public int getColumn() {
-        return column;
+    public int getColumns() {
+        return columns;
     }
 
     public void setColumn(int column) {
-        this.column = column;
+        this.columns = column;
+    }
+
+    public Piece piece(int row, int column){
+        return pieces[row][column];
+    }
+
+    public Piece piece(Position position){
+        return pieces[position.getRow()][position.getColumn()];
     }
 }
